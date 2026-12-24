@@ -13,8 +13,10 @@
       --surface: #17171c;
       --surface-elev: #202027;
       --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.22);
+      --gold-soft: rgba(212, 175, 55, 0.18);
       --gold-border: rgba(212, 175, 55, 0.42);
+      --amber: #ea580c;
+      --amber-soft: rgba(234, 88, 12, 0.18);
       --cream: #f8f0da;
       --muted: #b7ad96;
       --ok: #5cb85c;
@@ -28,11 +30,11 @@
       background: radial-gradient(circle at top center, #1d1912 0%, var(--bg) 52%);
       color: var(--cream);
       min-height: 100vh;
-      padding-bottom: 104px;
+      padding-bottom: 112px;
     }
 
     header {
-      padding: 28px 18px 20px;
+      padding: 26px 18px 20px;
       text-align: center;
       border-bottom: 1px solid var(--gold-border);
       background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, transparent 100%);
@@ -46,7 +48,7 @@
     h1 {
       font-family: "Cinzel", Georgia, serif;
       color: var(--gold);
-      font-size: clamp(24px, 5vw, 34px);
+      font-size: clamp(23px, 5vw, 34px);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -84,6 +86,67 @@
       padding: 18px 14px 28px;
     }
 
+    /* Box Chaude Section */
+    .box-banner {
+      background: linear-gradient(135deg, #241910 0%, #191612 65%, #2a180d 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .box-banner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .box-banner-title {
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .box-banner-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .box-presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+    .box-preset-btn {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold-border);
+      color: var(--cream);
+      border-radius: 12px;
+      padding: 10px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.18s ease;
+    }
+    .box-preset-btn:hover:not(:disabled) {
+      background: var(--gold);
+      color: var(--bg);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .box-preset-btn:hover:not(:disabled) .bp-price { color: #2b2100; }
+    .box-preset-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .bp-pcs { font-size: 14px; font-weight: 700; }
+    .bp-price { font-size: 12px; font-weight: 600; color: var(--gold); }
+
     .filters {
       display: flex;
       gap: 8px;
@@ -119,15 +182,18 @@
 
     .card {
       background: var(--surface);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      border: 1px solid rgba(212, 175, 55, 0.25);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .card.unavailable { opacity: 0.55; }
+    .card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .card.unavailable { opacity: 0.58; }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -139,150 +205,237 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--gold);
-      font-weight: 700;
+      background: var(--gold-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
     }
     .stock-badge {
       font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
       font-weight: 600;
-      background: rgba(92, 184, 92, 0.18);
-      color: #a6e6a6;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(92, 184, 92, 0.16);
+      color: #9be89b;
       white-space: nowrap;
     }
     .stock-badge.low { background: rgba(212, 175, 55, 0.2); color: var(--gold); }
-    .stock-badge.out { background: rgba(224, 90, 90, 0.2); color: #ffc5c5; }
+    .stock-badge.out { background: rgba(224, 90, 90, 0.2); color: #ff9c9c; }
 
     .prod-title {
-      font-family: "Cinzel", Georgia, serif;
       font-size: 16px;
+      font-weight: 700;
       color: var(--cream);
-      line-height: 1.25;
+      line-height: 1.3;
     }
-    .prod-desc {
+    .prod-sub {
       font-size: 12px;
       color: var(--muted);
-      line-height: 1.4;
-      min-height: 18px;
+      line-height: 1.35;
     }
 
     select, input, textarea {
       width: 100%;
       background: var(--surface-elev);
-      border: 1px solid rgba(212, 175, 55, 0.35);
       color: var(--cream);
+      border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 10px;
       padding: 10px 12px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 13.5px;
       outline: none;
     }
-    select:focus, input:focus, textarea:focus {
-      border-color: var(--gold);
-    }
+    select:focus, input:focus, textarea:focus { border-color: var(--gold); }
 
     .card-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: auto;
-      padding-top: 6px;
       gap: 10px;
+      margin-top: auto;
     }
     .price {
       font-size: 18px;
       font-weight: 700;
       color: var(--gold);
     }
+
     .btn {
       background: var(--gold);
-      color: var(--bg);
+      color: #111;
       border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 10px;
+      padding: 10px 15px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: filter 0.15s ease;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-outline {
+    .btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-ghost {
       background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
+      color: var(--cream);
+      border: 1px solid var(--gold-border);
     }
 
     .cart-bar {
       position: fixed;
-      left: 50%;
-      bottom: 16px;
-      transform: translateX(-50%);
-      width: min(94vw, 680px);
-      background: linear-gradient(90deg, #1d180e 0%, #2b220f 100%);
-      border: 1.5px solid var(--gold);
-      border-radius: 18px;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: 720px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #1b1710 0%, #241f14 100%);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
       padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65);
       z-index: 40;
     }
     .cart-bar.hidden { display: none; }
-    .cart-info strong { color: var(--gold); font-size: 15px; display: block; }
-    .cart-info span { color: var(--cream); font-size: 12px; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
       display: flex;
-      align-items: flex-end;
       justify-content: center;
-      z-index: 80;
-      padding: 0;
-    }
-    @media (min-width: 680px) {
-      .modal-backdrop { align-items: center; padding: 20px; }
+      align-items: flex-end;
+      z-index: 100;
+      padding: 12px;
     }
     .modal-backdrop.hidden { display: none; }
-
     .modal {
       background: var(--surface);
-      border: 1.5px solid var(--gold);
-      border-radius: 22px 22px 0 0;
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       max-height: 92vh;
       overflow-y: auto;
-      padding: 20px 18px 28px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    @media (min-width: 680px) {
-      .modal { border-radius: 22px; }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
     }
+
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding-bottom: 10px;
+      gap: 10px;
     }
     .modal-head h2 {
       font-family: "Cinzel", Georgia, serif;
       color: var(--gold);
-      font-size: 20px;
+      font-size: 19px;
     }
-    .icon-btn {
+
+    .box-size-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .size-tab {
       background: var(--surface-elev);
-      border: 1px solid var(--gold-border);
+      border: 1px solid rgba(212, 175, 55, 0.3);
       color: var(--cream);
       border-radius: 10px;
-      width: 38px;
-      height: 38px;
-      font-size: 18px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .size-tab.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .progress-box {
+      background: var(--surface-elev);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--gold));
+      transition: width 0.2s ease;
+    }
+    .progress-fill.done {
+      background: var(--ok);
+    }
+
+    .flavor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .flavor-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-elev);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .flavor-row.selected {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+    .flavor-info { flex: 1; min-width: 0; }
+    .flavor-name { font-size: 13.5px; font-weight: 600; color: var(--cream); }
+    .flavor-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .quick-add-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .mini-btn {
+      height: 30px;
+      min-width: 30px;
+      padding: 0 7px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-border);
+      background: #17171c;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 12px;
       cursor: pointer;
     }
+    .mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .cart-line {
       display: flex;
@@ -290,7 +443,13 @@
       align-items: center;
       gap: 10px;
       padding: 10px 0;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cart-line-box-detail {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
     }
     .qty-ctrl {
       display: flex;
@@ -298,79 +457,83 @@
       gap: 8px;
     }
     .qty-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       border: 1px solid var(--gold-border);
       background: var(--surface-elev);
       color: var(--gold);
       font-weight: 700;
-      font-size: 16px;
+      cursor: pointer;
+    }
+    .remove-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(224, 90, 90, 0.45);
+      background: rgba(224, 90, 90, 0.12);
+      color: #ff9c9c;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .form-grid {
+    .row-2 {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-top: 12px;
     }
     @media (min-width: 520px) {
-      .form-grid.two { grid-template-columns: 1fr 1fr; }
+      .row-2 { grid-template-columns: 1fr 1fr; }
     }
     label {
       display: block;
       font-size: 11.5px;
-      color: var(--gold);
       font-weight: 600;
+      color: var(--gold);
       margin-bottom: 4px;
     }
 
-    .relay-note {
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      color: var(--cream);
-      margin-top: 6px;
-    }
-
     .summary-box {
-      background: #111115;
+      background: rgba(212, 175, 55, 0.08);
       border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 14px;
+      border-radius: 12px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       font-size: 13px;
     }
-    .sum-row { display: flex; justify-content: space-between; }
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     .sum-row.total {
       border-top: 1px solid rgba(212, 175, 55, 0.35);
       padding-top: 8px;
-      margin-top: 4px;
-      font-size: 17px;
+      margin-top: 2px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--gold);
     }
-    .policy {
-      font-size: 11.5px;
+    .note-box {
+      background: var(--surface-elev);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 10px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
     .error-msg {
       background: rgba(224, 90, 90, 0.16);
       border: 1px solid var(--danger);
-      color: #ffd0d0;
-      border-radius: 10px;
+      color: #ffd5d5;
       padding: 10px 12px;
+      border-radius: 10px;
       font-size: 12.5px;
-      margin-top: 10px;
     }
+    .hidden { display: none !important; }
     .loading {
       text-align: center;
       padding: 48px 16px;
@@ -381,35 +544,81 @@
       text-align: center;
       color: var(--muted);
       font-size: 12px;
-      padding: 20px 16px;
+      padding: 20px 14px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="crown">👑</div>
+    <div class="crown" aria-hidden="true">👑</div>
     <h1 id="storeName">The Queen Samoussa</h1>
     <p class="subtitle" id="storeSubtitle">Apéritifs artisanaux • Commande rapide sans compte</p>
-    <div class="banner-msg" id="storeMessage">Chargement du catalogue...</div>
+    <div class="banner-msg" id="storeMessage">Chargement des disponibilités...</div>
     <div class="closed-banner hidden" id="closedBanner">
-      La boutique en ligne est momentanément fermée aux nouvelles commandes.
+      La boutique est temporairement fermée aux nouvelles commandes. Merci de revenir bientôt !
     </div>
   </header>
 
   <main>
+    <!-- Box Chaude Composer Banner -->
+    <section class="box-banner" id="boxBanner">
+      <div class="box-banner-head">
+        <div>
+          <div class="box-banner-title">🔥 Composer une Box Chaude</div>
+          <p class="box-banner-sub">Choisissez la taille de votre box puis mélangez vos saveurs préférées selon le stock disponible.</p>
+        </div>
+        <button class="btn" id="openBoxBtn">Composer</button>
+      </div>
+      <div class="box-presets" id="boxPresetButtons"></div>
+    </section>
+
     <div class="filters" id="categoryFilters"></div>
-    <div class="loading" id="loadingState">Chargement des produits et des stocks en temps réel...</div>
+    <div class="loading" id="loadingState">Connexion au catalogue en direct...</div>
     <div class="grid" id="catalogGrid"></div>
   </main>
 
-  <footer id="storeFooter"></footer>
+  <footer id="storeFooter">The Queen Samoussa — Livraison en points relais &amp; commande en ligne</footer>
 
   <div class="cart-bar hidden" id="cartBar">
-    <div class="cart-info">
-      <strong id="cartCountLabel">0 article</strong>
-      <span id="cartSubtotalLabel">0,00 €</span>
+    <div>
+      <div style="font-size:12px;color:var(--muted);" id="cartCountLabel">0 article</div>
+      <div style="font-size:18px;font-weight:700;color:var(--gold);" id="cartSubtotalLabel">0,00 €</div>
     </div>
-    <button class="btn" id="openCartBtn">Voir le panier & Commander</button>
+    <button class="btn" id="openCartBtn">Voir le panier &amp; Commander</button>
+  </div>
+
+  <!-- Box Chaude Composer Modal -->
+  <div class="modal-backdrop hidden" id="boxModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🔥 Composer une Box Chaude</h2>
+        <button class="btn btn-ghost" id="closeBoxBtn" style="padding:7px 12px;">Fermer</button>
+      </div>
+
+      <div class="box-size-tabs" id="boxSizeTabs"></div>
+
+      <div class="progress-box">
+        <div class="progress-top">
+          <span id="boxProgressLabel">0 / 20 pièces choisies</span>
+          <span id="boxPriceLabel" style="color:var(--gold);">15,00 €</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="boxProgressFill" style="width:0%;"></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="boxHintLabel">
+          Sélectionnez encore 20 pièces parmi les saveurs ci-dessous.
+        </div>
+      </div>
+
+      <div class="flavor-list" id="boxFlavorList"></div>
+
+      <div class="error-msg hidden" id="boxError"></div>
+
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost" id="resetBoxBtn" style="flex:0 0 auto;">Vider</button>
+        <button class="btn" id="addBoxToCartBtn" style="flex:1;padding:13px;" disabled>Ajouter la Box au panier</button>
+      </div>
+    </div>
   </div>
 
   <!-- Checkout Modal -->
@@ -417,34 +626,32 @@
     <div class="modal">
       <div class="modal-head">
         <h2>Votre commande</h2>
-        <button class="icon-btn" id="closeCartBtn" aria-label="Fermer">✕</button>
+        <button class="btn btn-ghost" id="closeCartBtn" style="padding:7px 12px;">Fermer</button>
       </div>
 
       <div id="cartLines"></div>
 
-      <div class="form-grid" style="margin-top: 16px;">
-        <div>
-          <label for="relaySelect">Point relais de retrait *</label>
-          <select id="relaySelect"></select>
-          <div class="relay-note hidden" id="relayNote"></div>
-        </div>
+      <div>
+        <label for="relaySelect">Point relais / Zone de livraison *</label>
+        <select id="relaySelect"></select>
+        <div class="note-box hidden" id="relayNote" style="margin-top:6px;"></div>
       </div>
 
-      <div class="form-grid two">
+      <div class="row-2">
         <div>
           <label for="scheduledDate">Date souhaitée *</label>
           <input type="date" id="scheduledDate" required />
         </div>
         <div>
           <label for="scheduledTime">Heure souhaitée *</label>
-          <input type="time" id="scheduledTime" value="10:00" required />
+          <input type="time" id="scheduledTime" value="18:00" required />
         </div>
       </div>
 
-      <div class="form-grid two">
+      <div class="row-2">
         <div>
           <label for="custLastName">Nom *</label>
-          <input type="text" id="custLastName" placeholder="Ex : PAYET" required />
+          <input type="text" id="custLastName" placeholder="Ex : DUPONT" required />
         </div>
         <div>
           <label for="custFirstName">Prénom</label>
@@ -452,54 +659,59 @@
         </div>
       </div>
 
-      <div class="form-grid two">
+      <div class="row-2">
         <div>
-          <label for="custPhone">Téléphone *</label>
-          <input type="tel" id="custPhone" placeholder="0692 XX XX XX" required />
+          <label for="custPhone">Téléphone * (identifiant client)</label>
+          <input type="tel" id="custPhone" placeholder="Ex : 0692 12 34 56" required />
         </div>
         <div>
           <label for="custEmail">E-mail (facultatif)</label>
-          <input type="email" id="custEmail" placeholder="vous@email.re" />
+          <input type="email" id="custEmail" placeholder="exemple@email.com" />
         </div>
       </div>
 
-      <div class="form-grid">
-        <div>
-          <label for="custAddress">Adresse / Quartier (facultatif)</label>
-          <input type="text" id="custAddress" placeholder="Ex : Saint-Benoît" />
-        </div>
-        <div>
-          <label for="custNote">Précision (piment, sauce, horaire...)</label>
-          <textarea id="custNote" rows="2" placeholder="Sans piment, bien chaud..."></textarea>
-        </div>
+      <div>
+        <label for="custAddress">Adresse (facultatif)</label>
+        <input type="text" id="custAddress" placeholder="Quartier / Ville" />
+      </div>
+
+      <div>
+        <label for="custNote">Précision pour la commande (facultatif)</label>
+        <textarea id="custNote" rows="2" placeholder="Sauce à part, degré de piment..."></textarea>
       </div>
 
       <div class="summary-box">
         <div class="sum-row"><span>Sous-total produits</span><strong id="sumSubtotal">0,00 €</strong></div>
-        <div class="sum-row"><span>Frais point relais</span><strong id="sumRelayFee">0,00 €</strong></div>
+        <div class="sum-row"><span>Tarif point relais</span><strong id="sumRelayFee">0,00 €</strong></div>
         <div class="sum-row total"><span>Total TTC</span><span id="sumTotal">0,00 €</span></div>
-        <div class="sum-row"><span id="sumDepositLabel">Acompte demandé (30 %)</span><strong id="sumDeposit">0,00 €</strong></div>
-        <div class="sum-row"><span>Solde au retrait</span><strong id="sumRemaining">0,00 €</strong></div>
+        <div class="sum-row" style="color:var(--gold);margin-top:4px;">
+          <span id="sumDepositLabel">Acompte demandé (30%)</span>
+          <strong id="sumDeposit">0,00 €</strong>
+        </div>
+        <div class="sum-row" style="color:var(--muted);">
+          <span>Reste à régler au retrait</span>
+          <strong id="sumRemaining">0,00 €</strong>
+        </div>
       </div>
 
-      <p class="policy" id="depositNotice"></p>
-      <div class="error-msg hidden" id="checkoutError"></div>
+      <div class="note-box" id="depositNotice">
+        Un acompte de 30% sera demandé pour toute commande. Votre commande sera confirmée rapidement après vérification du stock.
+      </div>
 
-      <button class="btn" id="submitOrderBtn" style="width: 100%; margin-top: 14px; padding: 14px; font-size: 15px;">
-        Valider ma commande
-      </button>
+      <div class="error-msg hidden" id="checkoutError"></div>
+      <button class="btn" id="submitOrderBtn" style="width:100%;padding:14px;font-size:15px;">Valider ma commande</button>
     </div>
   </div>
 
   <!-- Confirmation Modal -->
   <div class="modal-backdrop hidden" id="confirmModal">
-    <div class="modal" style="text-align: center;">
-      <div class="crown">👑</div>
-      <h2 style="font-family: Cinzel, serif; color: var(--gold); margin-bottom: 10px;">Commande enregistrée !</h2>
-      <p style="font-size: 14px; color: var(--cream);">Numéro de commande :</p>
-      <div id="confirmOrderNumber" style="font-size: 22px; font-weight: 700; color: var(--gold); margin: 10px 0 14px;"></div>
-      <p id="confirmSummary" style="font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px;"></p>
-      <button class="btn" id="closeConfirmBtn" style="width: 100%; padding: 13px;">Retour à la boutique</button>
+    <div class="modal" style="text-align:center;">
+      <div style="font-size:48px;">👑</div>
+      <h2 style="font-family:Cinzel,Georgia,serif;color:var(--gold);">Commande enregistrée !</h2>
+      <p style="font-size:14px;color:var(--cream);">Votre numéro de commande :</p>
+      <div id="confirmOrderNumber" style="font-size:22px;font-weight:700;color:var(--gold);margin:10px 0 14px;"></div>
+      <p id="confirmSummary" style="font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:18px;"></p>
+      <button class="btn" id="closeConfirmBtn" style="width:100%;padding:13px;">Retour à la boutique</button>
     </div>
   </div>
 
@@ -519,6 +731,14 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app, DATABASE_ID);
 
+    // Exact default presets matching FavoriteBoxPreferences in The Queen Samoussa app
+    const BOX_PRESETS = [
+      { id: "box_20", label: "Box 20 pcs", pieces: 20, price: 15.00 },
+      { id: "box_30", label: "Box 30 pcs", pieces: 30, price: 22.00 },
+      { id: "box_40", label: "Box 40 pcs", pieces: 40, price: 29.00 },
+      { id: "box_50", label: "Box 50 pcs", pieces: 50, price: 36.00 }
+    ];
+
     let storeConfig = {
       storeName: "The Queen Samoussa",
       subtitle: "Apéritifs artisanaux • Commande rapide sans compte",
@@ -530,15 +750,25 @@
       storeOpen: true,
       storeMessage: "Livraisons Est, Nord & Ouest"
     };
+
     let products = [];
     let relays = [];
     let selectedCategory = "Tous";
-    let cart = []; // { key, productId, productName, category, format, formatLabel, piecesPerUnit, quantity, unitPrice, maxPieces, onOrderOnly }
+    // Cart contains two entry kinds:
+    //  1) standard product: { kind: "PRODUCT", key, productId, productName, category, format, formatLabel, piecesPerUnit, quantity, unitPrice, maxPieces, onOrderOnly }
+    //  2) composed Box Chaude: { kind: "BOX_CHAUDE", key, boxId, boxLabel, targetPieces, boxPrice, components: [{ productId, productName, count, maxPieces, onOrderOnly }] }
+    let cart = [];
+
+    // Box Chaude composer state
+    let activeBoxPreset = BOX_PRESETS[0];
+    let boxDraft = {}; // { [productId]: count }
+    let boxCounter = 1;
 
     const fmtEur = (n) => (Number(n || 0)).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
     const escapeHtml = (val) => String(val ?? "").replace(/[&<>"']/g, (ch) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
     }[ch]));
+
     const normalizePhone = (raw) => {
       const d = (raw || "").replace(/\D/g, "");
       if (d.startsWith("0033") && d.length >= 13) return "0" + d.slice(4);
@@ -547,6 +777,31 @@
       if (d.startsWith("262") && d.length === 12) return "0" + d.slice(3);
       return d;
     };
+
+    // Public label safety guard: never expose exact gram/ml/recipe dosages
+    function sanitizePublicSubtitle(raw) {
+      const txt = String(raw || "").trim();
+      if (!txt) return "";
+      if (/\b\d+([.,]\d+)?\s*(g|gr|kg|ml|cl|l|c\.?\s*à\s*s|c\.?\s*à\s*c|cuill[eè]re|pinc[eé]e)\b/i.test(txt)) {
+        return "";
+      }
+      return txt.slice(0, 60);
+    }
+
+    function isIngredientProduct(p) {
+      const cat = String(p.category || "").toLowerCase();
+      return cat.includes("ingr") || cat.includes("matière") || cat.includes("matiere");
+    }
+
+    function isBoxEligibleProduct(p) {
+      const cat = String(p.category || "").toLowerCase();
+      if (isIngredientProduct(p)) return false;
+      if (cat.includes("boisson") || cat.includes("livraison") || cat.includes("service") || cat.includes("prestation")) return false;
+      if (p.soldExclusivelyInBatch && !p.hasAperitifFormats) return false;
+      const canCook = p.hasAperitifFormats || Number(p.unitPriceCooked || 0) > 0 || Number(p.sellingPrice || 0) > 0;
+      const available = !!p.onOrderOnly || Number(p.availableStock || 0) > 0;
+      return canCook && available;
+    }
 
     function formatOptionsFor(p) {
       const opts = [];
@@ -568,8 +823,32 @@
       return opts;
     }
 
-    function reservedPiecesForProduct(productId) {
-      return cart.filter(i => i.productId === productId).reduce((acc, i) => acc + i.quantity * i.piecesPerUnit, 0);
+    function reservedPiecesForProduct(productId, includeBoxDraft = false) {
+      let total = 0;
+      for (const item of cart) {
+        if (item.kind === "BOX_CHAUDE") {
+          for (const c of item.components) {
+            if (Number(c.productId) === Number(productId)) total += c.count;
+          }
+        } else if (Number(item.productId) === Number(productId)) {
+          total += item.quantity * item.piecesPerUnit;
+        }
+      }
+      if (includeBoxDraft) {
+        total += Number(boxDraft[String(productId)] || 0);
+      }
+      return total;
+    }
+
+    function cartSubtotal() {
+      return Math.round(cart.reduce((s, item) => {
+        if (item.kind === "BOX_CHAUDE") return s + item.boxPrice;
+        return s + item.quantity * item.unitPrice;
+      }, 0) * 100) / 100;
+    }
+
+    function cartItemCount() {
+      return cart.reduce((s, item) => s + (item.kind === "BOX_CHAUDE" ? 1 : item.quantity), 0);
     }
 
     function renderHeader() {
@@ -577,11 +856,29 @@
       document.getElementById("storeSubtitle").textContent = storeConfig.subtitle || "Apéritifs artisanaux • Sans compte requis";
       document.getElementById("storeMessage").textContent = storeConfig.storeMessage || "Bienvenue sur la boutique en ligne";
       document.getElementById("depositNotice").textContent = storeConfig.depositNotice || "";
-      document.getElementById("sumDepositLabel").textContent = `Acompte demandé (${storeConfig.depositPercent}%)`;
+      const pct = Math.max(0, Math.min(100, Math.round(Number(storeConfig.depositPercent ?? 30))));
+      document.getElementById("sumDepositLabel").textContent = `Acompte demandé (${pct}%)`;
       const closed = document.getElementById("closedBanner");
       closed.classList.toggle("hidden", !!storeConfig.storeOpen);
       const socials = [storeConfig.phone && `Tél : ${storeConfig.phone}`, storeConfig.instagramHandle, storeConfig.facebookPage].filter(Boolean).join(" • ");
       document.getElementById("storeFooter").textContent = socials || storeConfig.storeName;
+    }
+
+    function renderBoxPresets() {
+      const container = document.getElementById("boxPresetButtons");
+      const openBtn = document.getElementById("openBoxBtn");
+      const hasEligible = products.some(isBoxEligibleProduct);
+      openBtn.disabled = !storeConfig.storeOpen || !hasEligible;
+
+      container.innerHTML = "";
+      BOX_PRESETS.forEach(preset => {
+        const b = document.createElement("button");
+        b.className = "box-preset-btn";
+        b.disabled = !storeConfig.storeOpen || !hasEligible;
+        b.innerHTML = `<span class="bp-pcs">${escapeHtml(preset.pieces)} pièces</span><span class="bp-price">${escapeHtml(fmtEur(preset.price))}</span>`;
+        b.onclick = () => openBoxComposer(preset);
+        container.appendChild(b);
+      });
     }
 
     function renderCategories() {
@@ -614,6 +911,8 @@
         const stock = Number(p.availableStock || 0);
         const onOrder = !!p.onOrderOnly;
         const canOrder = storeConfig.storeOpen && (onOrder || stock > 0);
+        // Never show p.description (exact ingredient dosages / internal recipe)
+        const safeSub = sanitizePublicSubtitle(p.subcategory);
 
         const card = document.createElement("div");
         card.className = "card" + (canOrder ? "" : " unavailable");
@@ -627,7 +926,7 @@
             <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
           </div>
           <div class="prod-title">${escapeHtml(p.name)}</div>
-          <div class="prod-desc">${escapeHtml(p.description || p.subcategory || "")}</div>
+          ${safeSub ? `<div class="prod-sub">${escapeHtml(safeSub)}</div>` : ""}
           <select class="fmt-sel" aria-label="Format"></select>
           <div class="card-bottom">
             <span class="price">${escapeHtml(fmtEur(opts[0].price))}</span>
@@ -661,11 +960,12 @@
           const remaining = stock - reservedPiecesForProduct(p.productId);
           if (!onOrder && remaining < chosen.pieces) return;
           const key = `${p.productId}_${chosen.code}`;
-          const existing = cart.find(i => i.key === key);
+          const existing = cart.find(i => i.kind === "PRODUCT" && i.key === key);
           if (existing) {
             existing.quantity += 1;
           } else {
             cart.push({
+              kind: "PRODUCT",
               key,
               productId: Number(p.productId),
               productName: p.name,
@@ -688,6 +988,149 @@
       });
     }
 
+    // ---- Box Chaude Composer ----
+    function boxDraftTotal() {
+      return Object.values(boxDraft).reduce((s, n) => s + Number(n || 0), 0);
+    }
+
+    function openBoxComposer(preset) {
+      activeBoxPreset = preset || BOX_PRESETS[0];
+      boxDraft = {};
+      document.getElementById("boxError").classList.add("hidden");
+      renderBoxModal();
+      document.getElementById("boxModal").classList.remove("hidden");
+    }
+
+    function renderBoxModal() {
+      const tabsEl = document.getElementById("boxSizeTabs");
+      tabsEl.innerHTML = "";
+      BOX_PRESETS.forEach(preset => {
+        const b = document.createElement("button");
+        b.className = "size-tab" + (preset.id === activeBoxPreset.id ? " active" : "");
+        b.innerHTML = `<div>${escapeHtml(preset.pieces)} pcs</div><div style="font-size:11px;opacity:.9;">${escapeHtml(fmtEur(preset.price))}</div>`;
+        b.onclick = () => {
+          activeBoxPreset = preset;
+          // Trim overflow if switching to a smaller box
+          while (boxDraftTotal() > activeBoxPreset.pieces) {
+            const k = Object.keys(boxDraft).find(key => boxDraft[key] > 0);
+            if (!k) break;
+            boxDraft[k] -= 1;
+            if (boxDraft[k] <= 0) delete boxDraft[k];
+          }
+          renderBoxModal();
+        };
+        tabsEl.appendChild(b);
+      });
+
+      const totalChosen = boxDraftTotal();
+      const target = activeBoxPreset.pieces;
+      const remainingToPick = Math.max(0, target - totalChosen);
+      const pct = Math.min(100, Math.round((totalChosen / target) * 100));
+
+      document.getElementById("boxProgressLabel").textContent = `${totalChosen} / ${target} pièces choisies`;
+      document.getElementById("boxPriceLabel").textContent = fmtEur(activeBoxPreset.price);
+      const fill = document.getElementById("boxProgressFill");
+      fill.style.width = `${pct}%`;
+      fill.classList.toggle("done", totalChosen === target);
+
+      const hint = document.getElementById("boxHintLabel");
+      if (totalChosen === target) {
+        hint.textContent = "Votre Box Chaude est complète ! Touchez « Ajouter la Box au panier ».";
+        hint.style.color = "#9be89b";
+      } else {
+        hint.textContent = `Sélectionnez encore ${remainingToPick} pièce${remainingToPick > 1 ? "s" : ""} parmi les saveurs ci-dessous.`;
+        hint.style.color = "var(--muted)";
+      }
+
+      const addBtn = document.getElementById("addBoxToCartBtn");
+      addBtn.disabled = totalChosen !== target;
+      addBtn.textContent = totalChosen === target
+        ? `Ajouter Box ${target} pcs (${fmtEur(activeBoxPreset.price)})`
+        : `Choisir encore ${remainingToPick} pièce${remainingToPick > 1 ? "s" : ""}`;
+
+      const listEl = document.getElementById("boxFlavorList");
+      listEl.innerHTML = "";
+      const eligible = products.filter(isBoxEligibleProduct);
+
+      if (eligible.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--muted);text-align:center;padding:24px;">Aucune saveur disponible pour composer une Box Chaude.</p>`;
+        return;
+      }
+
+      eligible.forEach(p => {
+        const pid = String(p.productId);
+        const picked = Number(boxDraft[pid] || 0);
+        const stock = Number(p.availableStock || 0);
+        const onOrder = !!p.onOrderOnly;
+        const availLeft = onOrder ? 9999 : Math.max(0, stock - reservedPiecesForProduct(p.productId, true));
+        const maxAdd = Math.min(remainingToPick, availLeft);
+
+        const row = document.createElement("div");
+        row.className = "flavor-row" + (picked > 0 ? " selected" : "");
+        row.innerHTML = `
+          <div class="flavor-info">
+            <div class="flavor-name">${escapeHtml(p.name)}</div>
+            <div class="flavor-meta">${escapeHtml(p.category || "Apéritifs")} • ${onOrder ? "Sur commande" : `${availLeft} dispo`}</div>
+          </div>
+          <div class="quick-add-row">
+            <button class="mini-btn minus" ${picked <= 0 ? "disabled" : ""}>−</button>
+            <strong style="min-width:24px;text-align:center;font-size:13px;">${picked}</strong>
+            <button class="mini-btn plus1" ${maxAdd < 1 ? "disabled" : ""}>+1</button>
+            <button class="mini-btn plus5" ${maxAdd < 5 ? "disabled" : ""}>+5</button>
+          </div>
+        `;
+
+        const addCount = (delta) => {
+          const cur = Number(boxDraft[pid] || 0);
+          const next = Math.max(0, cur + delta);
+          if (next === 0) delete boxDraft[pid];
+          else boxDraft[pid] = next;
+          renderBoxModal();
+        };
+        row.querySelector(".minus").onclick = () => addCount(-1);
+        row.querySelector(".plus1").onclick = () => { if (maxAdd >= 1) addCount(1); };
+        row.querySelector(".plus5").onclick = () => { if (maxAdd >= 5) addCount(5); };
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("openBoxBtn").onclick = () => openBoxComposer(BOX_PRESETS[0]);
+    document.getElementById("closeBoxBtn").onclick = () => document.getElementById("boxModal").classList.add("hidden");
+    document.getElementById("resetBoxBtn").onclick = () => { boxDraft = {}; renderBoxModal(); };
+    document.getElementById("addBoxToCartBtn").onclick = () => {
+      const totalChosen = boxDraftTotal();
+      if (totalChosen !== activeBoxPreset.pieces) return;
+
+      const components = Object.entries(boxDraft)
+        .filter(([, count]) => count > 0)
+        .map(([pid, count]) => {
+          const p = products.find(x => String(x.productId) === String(pid));
+          return {
+            productId: Number(pid),
+            productName: p ? p.name : "Saveur",
+            count: Number(count),
+            maxPieces: Number(p?.availableStock || 0),
+            onOrderOnly: !!p?.onOrderOnly
+          };
+        });
+
+      const num = boxCounter++;
+      cart.push({
+        kind: "BOX_CHAUDE",
+        key: `box_${Date.now()}_${num}`,
+        boxId: num,
+        boxLabel: `Box Chaude ${activeBoxPreset.pieces} pcs`,
+        targetPieces: activeBoxPreset.pieces,
+        boxPrice: activeBoxPreset.price,
+        components
+      });
+
+      document.getElementById("boxModal").classList.add("hidden");
+      renderCartBar();
+      renderCatalog();
+    };
+
+    // ---- Relays & Cart ----
     function renderRelays() {
       const sel = document.getElementById("relaySelect");
       sel.innerHTML = "";
@@ -722,8 +1165,8 @@
 
     function renderCartBar() {
       const bar = document.getElementById("cartBar");
-      const count = cart.reduce((s, i) => s + i.quantity, 0);
-      const sub = cart.reduce((s, i) => s + i.quantity * i.unitPrice, 0);
+      const count = cartItemCount();
+      const sub = cartSubtotal();
       bar.classList.toggle("hidden", count === 0);
       document.getElementById("cartCountLabel").textContent = `${count} article${count > 1 ? "s" : ""}`;
       document.getElementById("cartSubtotalLabel").textContent = fmtEur(sub);
@@ -739,41 +1182,61 @@
       cart.forEach(item => {
         const row = document.createElement("div");
         row.className = "cart-line";
-        row.innerHTML = `
-          <div style="flex:1;">
-            <strong style="font-size:13.5px;color:var(--cream);">${escapeHtml(item.productName)}</strong>
-            <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(item.formatLabel)} • ${escapeHtml(fmtEur(item.unitPrice))}</div>
-          </div>
-          <div class="qty-ctrl">
-            <button class="qty-btn minus">−</button>
-            <strong style="min-width:22px;text-align:center;">${Number(item.quantity)}</strong>
-            <button class="qty-btn plus">+</button>
-          </div>
-          <strong style="min-width:68px;text-align:right;color:var(--gold);font-size:13.5px;">${escapeHtml(fmtEur(item.quantity * item.unitPrice))}</strong>
-        `;
-        row.querySelector(".minus").onclick = () => {
-          item.quantity -= 1;
-          if (item.quantity <= 0) cart = cart.filter(x => x.key !== item.key);
-          renderCartLines();
-          renderCheckoutSummary();
-          renderCartBar();
-          renderCatalog();
-        };
-        row.querySelector(".plus").onclick = () => {
-          const remaining = item.maxPieces - reservedPiecesForProduct(item.productId);
-          if (!item.onOrderOnly && remaining < item.piecesPerUnit) return;
-          item.quantity += 1;
-          renderCartLines();
-          renderCheckoutSummary();
-          renderCartBar();
-          renderCatalog();
-        };
+
+        if (item.kind === "BOX_CHAUDE") {
+          const detailText = item.components.map(c => `${c.count}× ${c.productName}`).join(", ");
+          row.innerHTML = `
+            <div style="flex:1;min-width:0;">
+              <strong style="font-size:13.5px;color:var(--gold);">🔥 ${escapeHtml(item.boxLabel)}</strong>
+              <div class="cart-line-box-detail">${escapeHtml(detailText)}</div>
+            </div>
+            <button class="remove-btn">Retirer</button>
+            <strong style="min-width:68px;text-align:right;color:var(--gold);font-size:13.5px;">${escapeHtml(fmtEur(item.boxPrice))}</strong>
+          `;
+          row.querySelector(".remove-btn").onclick = () => {
+            cart = cart.filter(x => x.key !== item.key);
+            renderCartLines();
+            renderCheckoutSummary();
+            renderCartBar();
+            renderCatalog();
+          };
+        } else {
+          row.innerHTML = `
+            <div style="flex:1;min-width:0;">
+              <strong style="font-size:13.5px;color:var(--cream);">${escapeHtml(item.productName)}</strong>
+              <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(item.formatLabel)} • ${escapeHtml(fmtEur(item.unitPrice))}</div>
+            </div>
+            <div class="qty-ctrl">
+              <button class="qty-btn minus">−</button>
+              <strong style="min-width:22px;text-align:center;">${Number(item.quantity)}</strong>
+              <button class="qty-btn plus">+</button>
+            </div>
+            <strong style="min-width:68px;text-align:right;color:var(--gold);font-size:13.5px;">${escapeHtml(fmtEur(item.quantity * item.unitPrice))}</strong>
+          `;
+          row.querySelector(".minus").onclick = () => {
+            item.quantity -= 1;
+            if (item.quantity <= 0) cart = cart.filter(x => x.key !== item.key);
+            renderCartLines();
+            renderCheckoutSummary();
+            renderCartBar();
+            renderCatalog();
+          };
+          row.querySelector(".plus").onclick = () => {
+            const remaining = item.maxPieces - reservedPiecesForProduct(item.productId);
+            if (!item.onOrderOnly && remaining < item.piecesPerUnit) return;
+            item.quantity += 1;
+            renderCartLines();
+            renderCheckoutSummary();
+            renderCartBar();
+            renderCatalog();
+          };
+        }
         el.appendChild(row);
       });
     }
 
     function renderCheckoutSummary() {
-      const subtotal = Math.round(cart.reduce((s, i) => s + i.quantity * i.unitPrice, 0) * 100) / 100;
+      const subtotal = cartSubtotal();
       const relayFee = Math.round(Number(selectedRelay().priceEuro || 0) * 100) / 100;
       const total = Math.round((subtotal + relayFee) * 100) / 100;
       const pct = Math.max(0, Math.min(100, Math.round(Number(storeConfig.depositPercent ?? 30))));
@@ -785,6 +1248,49 @@
       document.getElementById("sumTotal").textContent = fmtEur(total);
       document.getElementById("sumDeposit").textContent = fmtEur(deposit);
       document.getElementById("sumRemaining").textContent = fmtEur(remaining);
+    }
+
+    function buildOrderItemsAndNotes(userNote) {
+      const orderItems = [];
+      const boxNotes = [];
+
+      cart.forEach(item => {
+        if (item.kind === "BOX_CHAUDE") {
+          const perPieceExact = item.boxPrice / Math.max(1, item.targetPieces);
+          const perPieceRounded = Math.round(perPieceExact * 10000) / 10000;
+          const summary = item.components.map(c => `${c.count}× ${c.productName}`).join(", ");
+          boxNotes.push(`${item.boxLabel} (${fmtEur(item.boxPrice)}) : ${summary}`);
+
+          item.components.forEach(c => {
+            orderItems.push({
+              productId: Number(c.productId),
+              productName: c.productName,
+              category: "Box Chaude",
+              format: "BOX_CHAUDE",
+              formatLabel: `${item.boxLabel} #${item.boxId}`.slice(0, 60),
+              piecesPerUnit: 1,
+              quantity: Number(c.count),
+              unitPrice: perPieceRounded,
+              subtotal: Math.round(c.count * perPieceRounded * 100) / 100
+            });
+          });
+        } else {
+          orderItems.push({
+            productId: Number(item.productId),
+            productName: item.productName,
+            category: item.category,
+            format: item.format,
+            formatLabel: item.formatLabel,
+            piecesPerUnit: Number(item.piecesPerUnit),
+            quantity: Number(item.quantity),
+            unitPrice: Number(item.unitPrice),
+            subtotal: Math.round(item.quantity * item.unitPrice * 100) / 100
+          });
+        }
+      });
+
+      const combinedNote = [...boxNotes, userNote].filter(Boolean).join(" | ").slice(0, 500);
+      return { orderItems, combinedNote };
     }
 
     function openCheckout() {
@@ -804,7 +1310,7 @@
       errEl.classList.add("hidden");
 
       if (!storeConfig.storeOpen) return showError("La boutique est actuellement fermée.");
-      if (cart.length === 0) return showError("Ajoutez au moins un produit au panier.");
+      if (cart.length === 0) return showError("Ajoutez au moins un produit ou une Box Chaude au panier.");
 
       const lastName = document.getElementById("custLastName").value.trim().toUpperCase();
       const firstName = document.getElementById("custFirstName").value.trim();
@@ -812,7 +1318,7 @@
       const phoneNorm = normalizePhone(phone);
       const email = document.getElementById("custEmail").value.trim();
       const address = document.getElementById("custAddress").value.trim();
-      const note = document.getElementById("custNote").value.trim();
+      const rawNote = document.getElementById("custNote").value.trim();
       const scheduledDate = document.getElementById("scheduledDate").value;
       const scheduledTime = document.getElementById("scheduledTime").value;
 
@@ -820,9 +1326,14 @@
       if (phoneNorm.length < 6) return showError("Veuillez saisir un numéro de téléphone valide.");
       if (!scheduledDate || !scheduledTime) return showError("Choisissez une date et une heure de retrait.");
 
+      const { orderItems, combinedNote } = buildOrderItemsAndNotes(rawNote);
+      if (orderItems.length > 50) {
+        return showError("Trop de lignes différentes dans cette commande (maximum 50). Réduisez le nombre de saveurs ou passez deux commandes.");
+      }
+
       const r = selectedRelay();
       const relayLabel = [r.zoneLabel, r.city].filter(Boolean).join(" – ") + (r.meetingPoint ? ` (${r.meetingPoint})` : "");
-      const subtotal = Math.round(cart.reduce((s, i) => s + i.quantity * i.unitPrice, 0) * 100) / 100;
+      const subtotal = Math.round(orderItems.reduce((s, i) => s + i.quantity * i.unitPrice, 0) * 100) / 100;
       const relayFee = Math.round(Number(r.priceEuro || 0) * 100) / 100;
       const total = Math.round((subtotal + relayFee) * 100) / 100;
       const pct = Math.max(0, Math.min(100, Math.round(Number(storeConfig.depositPercent ?? 30))));
@@ -850,18 +1361,8 @@
         relayFee,
         scheduledDate,
         scheduledTime,
-        customerNote: note.slice(0, 500),
-        items: cart.map(i => ({
-          productId: i.productId,
-          productName: i.productName,
-          category: i.category,
-          format: i.format,
-          formatLabel: i.formatLabel,
-          piecesPerUnit: i.piecesPerUnit,
-          quantity: i.quantity,
-          unitPrice: i.unitPrice,
-          subtotal: Math.round(i.quantity * i.unitPrice * 100) / 100
-        })),
+        customerNote: combinedNote,
+        items: orderItems,
         subtotalAmount: subtotal,
         totalAmount: total,
         depositPercent: pct,
@@ -910,10 +1411,34 @@
         ]);
 
         if (cfgSnap.exists()) storeConfig = { ...storeConfig, ...cfgSnap.data() };
-        products = catSnap.docs.map(d => d.data()).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+        // Explicitly strip internal description field and hide ingredient materials
+        products = catSnap.docs
+          .map(d => {
+            const raw = d.data();
+            return {
+              productId: raw.productId,
+              name: raw.name,
+              category: raw.category,
+              subcategory: raw.subcategory,
+              availableStock: raw.availableStock,
+              unit: raw.unit,
+              unitPriceCooked: raw.unitPriceCooked,
+              batchPriceCooked: raw.batchPriceCooked,
+              batchPriceFrozen: raw.batchPriceFrozen,
+              sellingPrice: raw.sellingPrice,
+              batchSize: raw.batchSize,
+              hasAperitifFormats: raw.hasAperitifFormats,
+              soldExclusivelyInBatch: raw.soldExclusivelyInBatch,
+              onOrderOnly: raw.onOrderOnly,
+              available: raw.available
+            };
+          })
+          .filter(p => !isIngredientProduct(p))
+          .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
         relays = relSnap.docs.map(d => d.data()).filter(r => r.active !== false);
 
         renderHeader();
+        renderBoxPresets();
         renderCategories();
         renderCatalog();
         renderRelays();
