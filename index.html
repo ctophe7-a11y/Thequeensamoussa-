@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Queen Samoussa — Boutique en ligne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0e10;
+      --surface: #17171c;
+      --surface-elev: #202027;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.22);
+      --gold-border: rgba(212, 175, 55, 0.42);
+      --cream: #f8f0da;
+      --muted: #b7ad96;
+      --ok: #5cb85c;
+      --danger: #e05a5a;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #1d1912 0%, var(--bg) 52%);
+      color: var(--cream);
+      min-height: 100vh;
+      padding-bottom: 104px;
+    }
+
+    header {
+      padding: 28px 18px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--gold-border);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, transparent 100%);
+    }
+    .crown {
+      font-size: 32px;
+      display: inline-block;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.45));
+    }
+    h1 {
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--gold);
+      font-size: clamp(24px, 5vw, 34px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .banner-msg {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .closed-banner {
+      margin: 16px auto 0;
+      max-width: 720px;
+      background: rgba(224, 90, 90, 0.18);
+      border: 1px solid var(--danger);
+      color: #ffd5d5;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--gold-border);
+      background: var(--surface);
+      color: var(--cream);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .chip.active, .chip:hover {
+      background: var(--gold);
+      color: var(--bg);
+      border-color: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .card.unavailable { opacity: 0.55; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .cat-tag {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .stock-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(92, 184, 92, 0.18);
+      color: #a6e6a6;
+      white-space: nowrap;
+    }
+    .stock-badge.low { background: rgba(212, 175, 55, 0.2); color: var(--gold); }
+    .stock-badge.out { background: rgba(224, 90, 90, 0.2); color: #ffc5c5; }
+
+    .prod-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 16px;
+      color: var(--cream);
+      line-height: 1.25;
+    }
+    .prod-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      min-height: 18px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background: var(--surface-elev);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--cream);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 6px;
+      gap: 10px;
+    }
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .btn {
+      background: var(--gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .cart-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: min(94vw, 680px);
+      background: linear-gradient(90deg, #1d180e 0%, #2b220f 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      z-index: 40;
+    }
+    .cart-bar.hidden { display: none; }
+    .cart-info strong { color: var(--gold); font-size: 15px; display: block; }
+    .cart-info span { color: var(--cream); font-size: 12px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+      padding: 0;
+    }
+    @media (min-width: 680px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-backdrop.hidden { display: none; }
+
+    .modal {
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px 22px 0 0;
+      width: 100%;
+      max-width: 620px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px 18px 28px;
+    }
+    @media (min-width: 680px) {
+      .modal { border-radius: 22px; }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-head h2 {
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--gold);
+      font-size: 20px;
+    }
+    .icon-btn {
+      background: var(--surface-elev);
+      border: 1px solid var(--gold-border);
+      color: var(--cream);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-border);
+      background: var(--surface-elev);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 520px) {
+      .form-grid.two { grid-template-columns: 1fr 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .relay-note {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--cream);
+      margin-top: 6px;
+    }
+
+    .summary-box {
+      background: #111115;
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .sum-row { display: flex; justify-content: space-between; }
+    .sum-row.total {
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      padding-top: 8px;
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .policy {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+    .error-msg {
+      background: rgba(224, 90, 90, 0.16);
+      border: 1px solid var(--danger);
+      color: #ffd0d0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+    .loading {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--gold);
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 20px 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="crown">👑</div>
+    <h1 id="storeName">The Queen Samoussa</h1>
+    <p class="subtitle" id="storeSubtitle">Apéritifs artisanaux • Commande rapide sans compte</p>
+    <div class="banner-msg" id="storeMessage">Chargement du catalogue...</div>
+    <div class="closed-banner hidden" id="closedBanner">
+      La boutique en ligne est momentanément fermée aux nouvelles commandes.
+    </div>
+  </header>
+
+  <main>
+    <div class="filters" id="categoryFilters"></div>
+    <div class="loading" id="loadingState">Chargement des produits et des stocks en temps réel...</div>
+    <div class="grid" id="catalogGrid"></div>
+  </main>
+
+  <footer id="storeFooter"></footer>
+
+  <div class="cart-bar hidden" id="cartBar">
+    <div class="cart-info">
+      <strong id="cartCountLabel">0 article</strong>
+      <span id="cartSubtotalLabel">0,00 €</span>
+    </div>
+    <button class="btn" id="openCartBtn">Voir le panier & Commander</button>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop hidden" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Votre commande</h2>
+        <button class="icon-btn" id="closeCartBtn" aria-label="Fermer">✕</button>
+      </div>
+
+      <div id="cartLines"></div>
+
+      <div class="form-grid" style="margin-top: 16px;">
+        <div>
+          <label for="relaySelect">Point relais de retrait *</label>
+          <select id="relaySelect"></select>
+          <div class="relay-note hidden" id="relayNote"></div>
+        </div>
+      </div>
+
+      <div class="form-grid two">
+        <div>
+          <label for="scheduledDate">Date souhaitée *</label>
+          <input type="date" id="scheduledDate" required />
+        </div>
+        <div>
+          <label for="scheduledTime">Heure souhaitée *</label>
+          <input type="time" id="scheduledTime" value="10:00" required />
+        </div>
+      </div>
+
+      <div class="form-grid two">
+        <div>
+          <label for="custLastName">Nom *</label>
+          <input type="text" id="custLastName" placeholder="Ex : PAYET" required />
+        </div>
+        <div>
+          <label for="custFirstName">Prénom</label>
+          <input type="text" id="custFirstName" placeholder="Ex : Marie" />
+        </div>
+      </div>
+
+      <div class="form-grid two">
+        <div>
+          <label for="custPhone">Téléphone *</label>
+          <input type="tel" id="custPhone" placeholder="0692 XX XX XX" required />
+        </div>
+        <div>
+          <label for="custEmail">E-mail (facultatif)</label>
+          <input type="email" id="custEmail" placeholder="vous@email.re" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="custAddress">Adresse / Quartier (facultatif)</label>
+          <input type="text" id="custAddress" placeholder="Ex : Saint-Benoît" />
+        </div>
+        <div>
+          <label for="custNote">Précision (piment, sauce, horaire...)</label>
+          <textarea id="custNote" rows="2" placeholder="Sans piment, bien chaud..."></textarea>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="sum-row"><span>Sous-total produits</span><strong id="sumSubtotal">0,00 €</strong></div>
+        <div class="sum-row"><span>Frais point relais</span><strong id="sumRelayFee">0,00 €</strong></div>
+        <div class="sum-row total"><span>Total TTC</span><span id="sumTotal">0,00 €</span></div>
+        <div class="sum-row"><span id="sumDepositLabel">Acompte demandé (30 %)</span><strong id="sumDeposit">0,00 €</strong></div>
+        <div class="sum-row"><span>Solde au retrait</span><strong id="sumRemaining">0,00 €</strong></div>
+      </div>
+
+      <p class="policy" id="depositNotice"></p>
+      <div class="error-msg hidden" id="checkoutError"></div>
+
+      <button class="btn" id="submitOrderBtn" style="width: 100%; margin-top: 14px; padding: 14px; font-size: 15px;">
+        Valider ma commande
+      </button>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal" style="text-align: center;">
+      <div class="crown">👑</div>
+      <h2 style="font-family: Cinzel, serif; color: var(--gold); margin-bottom: 10px;">Commande enregistrée !</h2>
+      <p style="font-size: 14px; color: var(--cream);">Numéro de commande :</p>
+      <div id="confirmOrderNumber" style="font-size: 22px; font-weight: 700; color: var(--gold); margin: 10px 0 14px;"></div>
+      <p id="confirmSummary" style="font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px;"></p>
+      <button class="btn" id="closeConfirmBtn" style="width: 100%; padding: 13px;">Retour à la boutique</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import {
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBgNAnt8lURkhAkOjJuz4bS48HjYwDPkj4",
+      projectId: "gen-lang-client-0258681517",
+      authDomain: "gen-lang-client-0258681517.firebaseapp.com"
+    };
+    const DATABASE_ID = "ai-studio-android-thequeen-cd5ed367-c2c5-4f32-8291-695ad2b7c633";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app, DATABASE_ID);
+
+    let storeConfig = {
+      storeName: "The Queen Samoussa",
+      subtitle: "Apéritifs artisanaux • Commande rapide sans compte",
+      phone: "",
+      instagramHandle: "@thequeensamoussa",
+      facebookPage: "The Queen Samoussa",
+      depositNotice: "Un acompte de 30% sera demandé pour toute commande.",
+      depositPercent: 30,
+      storeOpen: true,
+      storeMessage: "Livraisons Est, Nord & Ouest"
+    };
+    let products = [];
+    let relays = [];
+    let selectedCategory = "Tous";
+    let cart = []; // { key, productId, productName, category, format, formatLabel, piecesPerUnit, quantity, unitPrice, maxPieces, onOrderOnly }
+
+    const fmtEur = (n) => (Number(n || 0)).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    const escapeHtml = (val) => String(val ?? "").replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    }[ch]));
+    const normalizePhone = (raw) => {
+      const d = (raw || "").replace(/\D/g, "");
+      if (d.startsWith("0033") && d.length >= 13) return "0" + d.slice(4);
+      if (d.startsWith("33") && d.length === 11) return "0" + d.slice(2);
+      if (d.startsWith("00262") && d.length >= 14) return "0" + d.slice(5);
+      if (d.startsWith("262") && d.length === 12) return "0" + d.slice(3);
+      return d;
+    };
+
+    function formatOptionsFor(p) {
+      const opts = [];
+      const bSize = Math.max(1, Number(p.batchSize || 20));
+      if (!p.soldExclusivelyInBatch && Number(p.unitPriceCooked || 0) > 0) {
+        opts.push({ code: "UNIT_COOKED", label: `À l'unité cuit (${fmtEur(p.unitPriceCooked)})`, price: Number(p.unitPriceCooked), pieces: 1 });
+      }
+      if (p.hasAperitifFormats) {
+        if (Number(p.batchPriceCooked || 0) > 0) {
+          opts.push({ code: "LOT_COOKED", label: `Lot de ${bSize} cuits (${fmtEur(p.batchPriceCooked)})`, price: Number(p.batchPriceCooked), pieces: bSize });
+        }
+        if (Number(p.batchPriceFrozen || 0) > 0) {
+          opts.push({ code: "LOT_FROZEN", label: `Lot de ${bSize} surgelés (${fmtEur(p.batchPriceFrozen)})`, price: Number(p.batchPriceFrozen), pieces: bSize });
+        }
+      }
+      if (opts.length === 0) {
+        opts.push({ code: "STANDARD", label: `Standard (${fmtEur(p.sellingPrice)})`, price: Number(p.sellingPrice || 0), pieces: 1 });
+      }
+      return opts;
+    }
+
+    function reservedPiecesForProduct(productId) {
+      return cart.filter(i => i.productId === productId).reduce((acc, i) => acc + i.quantity * i.piecesPerUnit, 0);
+    }
+
+    function renderHeader() {
+      document.getElementById("storeName").textContent = storeConfig.storeName || "The Queen Samoussa";
+      document.getElementById("storeSubtitle").textContent = storeConfig.subtitle || "Apéritifs artisanaux • Sans compte requis";
+      document.getElementById("storeMessage").textContent = storeConfig.storeMessage || "Bienvenue sur la boutique en ligne";
+      document.getElementById("depositNotice").textContent = storeConfig.depositNotice || "";
+      document.getElementById("sumDepositLabel").textContent = `Acompte demandé (${storeConfig.depositPercent}%)`;
+      const closed = document.getElementById("closedBanner");
+      closed.classList.toggle("hidden", !!storeConfig.storeOpen);
+      const socials = [storeConfig.phone && `Tél : ${storeConfig.phone}`, storeConfig.instagramHandle, storeConfig.facebookPage].filter(Boolean).join(" • ");
+      document.getElementById("storeFooter").textContent = socials || storeConfig.storeName;
+    }
+
+    function renderCategories() {
+      const cats = ["Tous", ...Array.from(new Set(products.map(p => p.category).filter(Boolean)))];
+      const el = document.getElementById("categoryFilters");
+      el.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button");
+        b.className = "chip" + (c === selectedCategory ? " active" : "");
+        b.textContent = c;
+        b.onclick = () => { selectedCategory = c; renderCategories(); renderCatalog(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const loading = document.getElementById("loadingState");
+      loading.classList.add("hidden");
+      grid.innerHTML = "";
+
+      const list = selectedCategory === "Tous" ? products : products.filter(p => p.category === selectedCategory);
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:32px;">Aucun produit disponible dans cette catégorie.</p>`;
+        return;
+      }
+
+      list.forEach(p => {
+        const opts = formatOptionsFor(p);
+        const stock = Number(p.availableStock || 0);
+        const onOrder = !!p.onOrderOnly;
+        const canOrder = storeConfig.storeOpen && (onOrder || stock > 0);
+
+        const card = document.createElement("div");
+        card.className = "card" + (canOrder ? "" : " unavailable");
+
+        const badgeClass = onOrder ? "stock-badge low" : stock <= 0 ? "stock-badge out" : stock <= 15 ? "stock-badge low" : "stock-badge";
+        const badgeText = onOrder ? "Sur commande" : stock <= 0 ? "Rupture" : `${stock} dispo`;
+
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="cat-tag">${escapeHtml(p.category || "Spécialités")}</span>
+            <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
+          </div>
+          <div class="prod-title">${escapeHtml(p.name)}</div>
+          <div class="prod-desc">${escapeHtml(p.description || p.subcategory || "")}</div>
+          <select class="fmt-sel" aria-label="Format"></select>
+          <div class="card-bottom">
+            <span class="price">${escapeHtml(fmtEur(opts[0].price))}</span>
+            <button class="btn add-btn" ${canOrder ? "" : "disabled"}>Ajouter</button>
+          </div>
+        `;
+
+        const sel = card.querySelector(".fmt-sel");
+        opts.forEach((o, idx) => {
+          const op = document.createElement("option");
+          op.value = String(idx);
+          op.textContent = o.label;
+          sel.appendChild(op);
+        });
+        const priceEl = card.querySelector(".price");
+        const addBtn = card.querySelector(".add-btn");
+
+        const updateBtnState = () => {
+          const chosen = opts[Number(sel.value) || 0];
+          priceEl.textContent = fmtEur(chosen.price);
+          const remaining = stock - reservedPiecesForProduct(p.productId);
+          addBtn.disabled = !storeConfig.storeOpen || (!onOrder && remaining < chosen.pieces);
+          if (!storeConfig.storeOpen) addBtn.textContent = "Fermé";
+          else if (!onOrder && remaining < chosen.pieces) addBtn.textContent = "Stock max";
+          else addBtn.textContent = "Ajouter";
+        };
+
+        sel.onchange = updateBtnState;
+        addBtn.onclick = () => {
+          const chosen = opts[Number(sel.value) || 0];
+          const remaining = stock - reservedPiecesForProduct(p.productId);
+          if (!onOrder && remaining < chosen.pieces) return;
+          const key = `${p.productId}_${chosen.code}`;
+          const existing = cart.find(i => i.key === key);
+          if (existing) {
+            existing.quantity += 1;
+          } else {
+            cart.push({
+              key,
+              productId: Number(p.productId),
+              productName: p.name,
+              category: p.category || "Samoussas",
+              format: chosen.code,
+              formatLabel: chosen.label.split(" (")[0],
+              piecesPerUnit: chosen.pieces,
+              quantity: 1,
+              unitPrice: chosen.price,
+              maxPieces: stock,
+              onOrderOnly: onOrder
+            });
+          }
+          renderCartBar();
+          updateBtnState();
+        };
+
+        updateBtnState();
+        grid.appendChild(card);
+      });
+    }
+
+    function renderRelays() {
+      const sel = document.getElementById("relaySelect");
+      sel.innerHTML = "";
+      relays.forEach((r, idx) => {
+        const op = document.createElement("option");
+        op.value = r.relayId;
+        const label = [r.zoneLabel, r.city].filter(Boolean).join(" – ") + (r.meetingPoint ? ` (${r.meetingPoint})` : "");
+        op.textContent = `${label} — ${fmtEur(r.priceEuro)}`;
+        if (idx === 0) op.selected = true;
+        sel.appendChild(op);
+      });
+      sel.onchange = () => { updateRelayNote(); renderCheckoutSummary(); };
+      updateRelayNote();
+    }
+
+    function selectedRelay() {
+      const id = document.getElementById("relaySelect").value;
+      return relays.find(r => r.relayId === id) || relays[0] || { relayId: "retrait", city: "Retrait boutique", meetingPoint: "", priceEuro: 0 };
+    }
+
+    function updateRelayNote() {
+      const r = selectedRelay();
+      const noteEl = document.getElementById("relayNote");
+      const parts = [r.includedSectors, r.scheduleNote].filter(Boolean);
+      if (parts.length > 0) {
+        noteEl.textContent = parts.join(" • ");
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+    }
+
+    function renderCartBar() {
+      const bar = document.getElementById("cartBar");
+      const count = cart.reduce((s, i) => s + i.quantity, 0);
+      const sub = cart.reduce((s, i) => s + i.quantity * i.unitPrice, 0);
+      bar.classList.toggle("hidden", count === 0);
+      document.getElementById("cartCountLabel").textContent = `${count} article${count > 1 ? "s" : ""}`;
+      document.getElementById("cartSubtotalLabel").textContent = fmtEur(sub);
+    }
+
+    function renderCartLines() {
+      const el = document.getElementById("cartLines");
+      el.innerHTML = "";
+      if (cart.length === 0) {
+        el.innerHTML = `<p style="color:var(--muted);padding:12px 0;">Votre panier est vide.</p>`;
+        return;
+      }
+      cart.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "cart-line";
+        row.innerHTML = `
+          <div style="flex:1;">
+            <strong style="font-size:13.5px;color:var(--cream);">${escapeHtml(item.productName)}</strong>
+            <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(item.formatLabel)} • ${escapeHtml(fmtEur(item.unitPrice))}</div>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn minus">−</button>
+            <strong style="min-width:22px;text-align:center;">${Number(item.quantity)}</strong>
+            <button class="qty-btn plus">+</button>
+          </div>
+          <strong style="min-width:68px;text-align:right;color:var(--gold);font-size:13.5px;">${escapeHtml(fmtEur(item.quantity * item.unitPrice))}</strong>
+        `;
+        row.querySelector(".minus").onclick = () => {
+          item.quantity -= 1;
+          if (item.quantity <= 0) cart = cart.filter(x => x.key !== item.key);
+          renderCartLines();
+          renderCheckoutSummary();
+          renderCartBar();
+          renderCatalog();
+        };
+        row.querySelector(".plus").onclick = () => {
+          const remaining = item.maxPieces - reservedPiecesForProduct(item.productId);
+          if (!item.onOrderOnly && remaining < item.piecesPerUnit) return;
+          item.quantity += 1;
+          renderCartLines();
+          renderCheckoutSummary();
+          renderCartBar();
+          renderCatalog();
+        };
+        el.appendChild(row);
+      });
+    }
+
+    function renderCheckoutSummary() {
+      const subtotal = Math.round(cart.reduce((s, i) => s + i.quantity * i.unitPrice, 0) * 100) / 100;
+      const relayFee = Math.round(Number(selectedRelay().priceEuro || 0) * 100) / 100;
+      const total = Math.round((subtotal + relayFee) * 100) / 100;
+      const pct = Math.max(0, Math.min(100, Math.round(Number(storeConfig.depositPercent ?? 30))));
+      const deposit = Math.min(total, Math.max(0, Math.round(total * (pct / 100) * 100) / 100));
+      const remaining = Math.min(total, Math.max(0, Math.round((total - deposit) * 100) / 100));
+
+      document.getElementById("sumSubtotal").textContent = fmtEur(subtotal);
+      document.getElementById("sumRelayFee").textContent = fmtEur(relayFee);
+      document.getElementById("sumTotal").textContent = fmtEur(total);
+      document.getElementById("sumDeposit").textContent = fmtEur(deposit);
+      document.getElementById("sumRemaining").textContent = fmtEur(remaining);
+    }
+
+    function openCheckout() {
+      renderCartLines();
+      renderCheckoutSummary();
+      document.getElementById("checkoutError").classList.add("hidden");
+      document.getElementById("checkoutModal").classList.remove("hidden");
+    }
+
+    document.getElementById("openCartBtn").onclick = openCheckout;
+    document.getElementById("closeCartBtn").onclick = () => document.getElementById("checkoutModal").classList.add("hidden");
+    document.getElementById("closeConfirmBtn").onclick = () => document.getElementById("confirmModal").classList.add("hidden");
+
+    document.getElementById("submitOrderBtn").onclick = async () => {
+      const errEl = document.getElementById("checkoutError");
+      const showError = (m) => { errEl.textContent = m; errEl.classList.remove("hidden"); };
+      errEl.classList.add("hidden");
+
+      if (!storeConfig.storeOpen) return showError("La boutique est actuellement fermée.");
+      if (cart.length === 0) return showError("Ajoutez au moins un produit au panier.");
+
+      const lastName = document.getElementById("custLastName").value.trim().toUpperCase();
+      const firstName = document.getElementById("custFirstName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const phoneNorm = normalizePhone(phone);
+      const email = document.getElementById("custEmail").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const note = document.getElementById("custNote").value.trim();
+      const scheduledDate = document.getElementById("scheduledDate").value;
+      const scheduledTime = document.getElementById("scheduledTime").value;
+
+      if (!lastName) return showError("Veuillez renseigner votre nom.");
+      if (phoneNorm.length < 6) return showError("Veuillez saisir un numéro de téléphone valide.");
+      if (!scheduledDate || !scheduledTime) return showError("Choisissez une date et une heure de retrait.");
+
+      const r = selectedRelay();
+      const relayLabel = [r.zoneLabel, r.city].filter(Boolean).join(" – ") + (r.meetingPoint ? ` (${r.meetingPoint})` : "");
+      const subtotal = Math.round(cart.reduce((s, i) => s + i.quantity * i.unitPrice, 0) * 100) / 100;
+      const relayFee = Math.round(Number(r.priceEuro || 0) * 100) / 100;
+      const total = Math.round((subtotal + relayFee) * 100) / 100;
+      const pct = Math.max(0, Math.min(100, Math.round(Number(storeConfig.depositPercent ?? 30))));
+      const deposit = Math.min(total, Math.max(0, Math.round(total * (pct / 100) * 100) / 100));
+      const remaining = Math.min(total, Math.max(0, Math.round((total - deposit) * 100) / 100));
+
+      const now = new Date();
+      const yy = String(now.getFullYear()).slice(-2);
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const orderNumber = `WEB-${yy}${mm}${dd}-${rand}`;
+      const docId = `${now.getTime()}_${rand}`;
+
+      const payload = {
+        orderNumber,
+        customerLastName: lastName.slice(0, 80),
+        customerFirstName: firstName.slice(0, 80),
+        customerPhone: phone.slice(0, 30),
+        customerPhoneNormalized: phoneNorm.slice(0, 20),
+        customerEmail: email.slice(0, 120),
+        customerAddress: address.slice(0, 240),
+        relayPointId: String(r.relayId || "retrait").slice(0, 80),
+        relayPointLabel: relayLabel.slice(0, 160),
+        relayFee,
+        scheduledDate,
+        scheduledTime,
+        customerNote: note.slice(0, 500),
+        items: cart.map(i => ({
+          productId: i.productId,
+          productName: i.productName,
+          category: i.category,
+          format: i.format,
+          formatLabel: i.formatLabel,
+          piecesPerUnit: i.piecesPerUnit,
+          quantity: i.quantity,
+          unitPrice: i.unitPrice,
+          subtotal: Math.round(i.quantity * i.unitPrice * 100) / 100
+        })),
+        subtotalAmount: subtotal,
+        totalAmount: total,
+        depositPercent: pct,
+        depositAmount: deposit,
+        remainingBalance: remaining,
+        status: "PENDING",
+        paymentStatus: "UNPAID",
+        stockValidated: false,
+        localSaleId: 0,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Envoi en cours...";
+      try {
+        await setDoc(doc(db, "onlineOrders", docId), payload);
+        cart = [];
+        renderCartBar();
+        renderCatalog();
+        document.getElementById("checkoutModal").classList.add("hidden");
+        document.getElementById("confirmOrderNumber").textContent = orderNumber;
+        document.getElementById("confirmSummary").textContent =
+          `Merci ${firstName ? firstName + " " : ""}${lastName} ! Total : ${fmtEur(total)} (acompte de ${pct}% : ${fmtEur(deposit)}). ` +
+          `Nous confirmons très vite votre retrait le ${scheduledDate} à ${scheduledTime} (${relayLabel}).`;
+        document.getElementById("confirmModal").classList.remove("hidden");
+      } catch (err) {
+        console.error(err);
+        showError("Impossible d'envoyer la commande. Vérifiez votre connexion Internet et réessayez.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Valider ma commande";
+      }
+    };
+
+    async function loadStore() {
+      const tomorrow = new Date(Date.now() + 86400000);
+      document.getElementById("scheduledDate").value = tomorrow.toISOString().slice(0, 10);
+
+      try {
+        const [cfgSnap, catSnap, relSnap] = await Promise.all([
+          getDoc(doc(db, "storeConfig", "public")),
+          getDocs(collection(db, "publicCatalog")),
+          getDocs(query(collection(db, "publicRelayPoints"), orderBy("sortOrder")))
+        ]);
+
+        if (cfgSnap.exists()) storeConfig = { ...storeConfig, ...cfgSnap.data() };
+        products = catSnap.docs.map(d => d.data()).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+        relays = relSnap.docs.map(d => d.data()).filter(r => r.active !== false);
+
+        renderHeader();
+        renderCategories();
+        renderCatalog();
+        renderRelays();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("loadingState").textContent =
+          "Boutique en cours de synchronisation. Publiez d'abord le catalogue depuis l'application The Queen Samoussa.";
+      }
+    }
+
+    loadStore();
+  </script>
+</body>
+</html>
